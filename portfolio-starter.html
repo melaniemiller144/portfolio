@@ -1,0 +1,591 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Melanie Miller — Implementation Specialist</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Karla:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --sand: #FBF6EC;
+    --paper: #FFFDF9;
+    --ink: #2B2620;
+    --ink-soft: #6B6255;
+    --gold: #C98A3E;
+    --teal: #2F5D50;
+    --teal-soft: #E7EEEA;
+    --gold-soft: #F5E4C8;
+    --line: #E7DFCE;
+    --radius: 6px;
+  }
+
+  *{ box-sizing: border-box; margin:0; padding:0; }
+
+  html{ scroll-behavior: smooth; }
+
+  body{
+    background: var(--sand);
+    color: var(--ink);
+    font-family: 'Karla', sans-serif;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1,h2,h3{
+    font-family: 'Fraunces', serif;
+    font-weight: 500;
+    color: var(--ink);
+    line-height: 1.15;
+  }
+
+  a{ color: inherit; }
+
+  .wrap{
+    max-width: 920px;
+    margin: 0 auto;
+    padding: 0 28px;
+  }
+
+  /* ---------- NAV ---------- */
+  header{
+    position: sticky;
+    top: 0;
+    background: rgba(251,246,236,0.92);
+    backdrop-filter: blur(6px);
+    border-bottom: 1px solid var(--line);
+    z-index: 10;
+  }
+  nav.wrap{
+    display:flex;
+    align-items:center;
+    justify-content: space-between;
+    padding-top: 18px;
+    padding-bottom: 18px;
+  }
+  .nav-name{
+    font-family:'Fraunces', serif;
+    font-size: 19px;
+    font-weight: 500;
+  }
+  .nav-links{
+    display:flex;
+    gap: 28px;
+    list-style:none;
+    font-size: 15px;
+  }
+  .nav-links a{
+    text-decoration:none;
+    color: var(--ink-soft);
+    transition: color .15s ease;
+  }
+  .nav-links a:hover{ color: var(--teal); }
+
+  /* ---------- HERO ---------- */
+  .hero{
+    padding: 96px 0 84px;
+    position: relative;
+  }
+  .hero-blob{
+    position:absolute;
+    width: 340px;
+    height: 340px;
+    border-radius: 50%;
+    background: var(--gold-soft);
+    top: -60px;
+    right: -80px;
+    z-index: -1;
+    filter: blur(2px);
+  }
+  .hero h1{
+    font-size: clamp(36px, 5vw, 54px);
+    max-width: 12ch;
+    margin-bottom: 20px;
+  }
+  .hero p.role{
+    font-size: 18px;
+    color: var(--teal);
+    font-weight: 600;
+    margin-bottom: 18px;
+  }
+  .hero p.sub{
+    font-size: 18px;
+    color: var(--ink-soft);
+    max-width: 52ch;
+    margin-bottom: 32px;
+  }
+  .btn-row{ display:flex; gap: 16px; flex-wrap: wrap; }
+  .btn{
+    display:inline-block;
+    padding: 13px 26px;
+    border-radius: var(--radius);
+    font-weight: 600;
+    font-size: 15px;
+    text-decoration:none;
+    transition: transform .15s ease, box-shadow .15s ease;
+  }
+  .btn-primary{
+    background: var(--teal);
+    color: var(--paper);
+  }
+  .btn-primary:hover{ transform: translateY(-2px); box-shadow: 0 6px 16px rgba(47,93,80,0.25); }
+  .btn-secondary{
+    background: transparent;
+    color: var(--ink);
+    border: 1.5px solid var(--line);
+  }
+  .btn-secondary:hover{ border-color: var(--teal); color: var(--teal); }
+
+  .stats-row{
+    display:flex;
+    gap: 48px;
+    margin-top: 52px;
+    padding-top: 36px;
+    border-top: 1px solid var(--line);
+  }
+  .stat-item .stat-num{
+    font-family:'Fraunces', serif;
+    font-size: 34px;
+    color: var(--teal);
+    font-weight: 500;
+    line-height: 1;
+    margin-bottom: 6px;
+  }
+  .stat-item .stat-label{
+    font-size: 14px;
+    color: var(--ink-soft);
+    max-width: 18ch;
+  }
+
+  /* ---------- SECTION SHARED ---------- */
+  section{ padding: 72px 0; border-top: 1px solid var(--line); }
+  .section-head{ margin-bottom: 40px; max-width: 60ch; }
+  .section-head h2{ font-size: 30px; margin-bottom: 10px; }
+  .section-head p{ color: var(--ink-soft); font-size: 16px; }
+
+  /* ---------- ABOUT ---------- */
+  .about-body{ max-width: 62ch; font-size: 17px; color: var(--ink-soft); }
+  .about-body p + p{ margin-top: 16px; }
+
+  /* ---------- PROCESS ---------- */
+  .process-list{ display:flex; flex-direction: column; }
+  .process-step{
+    display:flex;
+    gap: 24px;
+    padding: 22px 0;
+    border-top: 1px solid var(--line);
+  }
+  .process-step:first-child{ border-top: none; }
+  .step-num{
+    font-family:'Fraunces', serif;
+    font-size: 22px;
+    color: var(--gold);
+    width: 40px;
+    flex-shrink: 0;
+  }
+  .step-body h3{ font-size: 18px; margin-bottom: 6px; }
+  .step-body p{ color: var(--ink-soft); font-size: 15px; max-width: 56ch; }
+
+  /* ---------- CASE STUDIES ---------- */
+  .case-list{ display:flex; flex-direction:column; gap: 20px; }
+  .case-card{
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 30px 32px;
+  }
+  .case-tag{
+    display:inline-block;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--teal);
+    background: var(--teal-soft);
+    padding: 4px 12px;
+    border-radius: 20px;
+    margin-bottom: 14px;
+  }
+  .case-card h3{ font-size: 21px; margin-bottom: 12px; }
+  .case-grid{
+    display:grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    margin-top: 18px;
+  }
+  .case-grid div h4{
+    font-size: 13px;
+    text-transform: none;
+    color: var(--ink-soft);
+    font-weight: 700;
+    margin-bottom: 4px;
+  }
+  .case-grid div p{ font-size: 15px; }
+  .case-outcome{
+    margin-top: 20px;
+    padding-top: 18px;
+    border-top: 1px dashed var(--line);
+    font-size: 15px;
+    color: var(--teal);
+    font-weight: 600;
+  }
+
+  /* ---------- SKILLS ---------- */
+  .skills-grid{
+    display:grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 32px;
+  }
+  .skills-group h3{ font-size: 16px; margin-bottom: 14px; }
+  .tag-row{ display:flex; flex-wrap:wrap; gap: 8px; }
+  .tag{
+    font-size: 14px;
+    padding: 6px 13px;
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 20px;
+    color: var(--ink-soft);
+  }
+
+  /* ---------- TESTIMONIALS ---------- */
+  .testi-grid{
+    display:grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+  }
+  .testi-card{
+    background: var(--gold-soft);
+    border-radius: var(--radius);
+    padding: 28px;
+  }
+  .testi-card p.quote{ font-size: 16px; margin-bottom: 16px; }
+  .testi-card p.who{ font-size: 14px; color: var(--ink-soft); font-weight: 600; }
+
+  /* ---------- CONTACT ---------- */
+  .contact-box{
+    display:flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 24px;
+    background: var(--teal);
+    color: var(--paper);
+    border-radius: var(--radius);
+    padding: 44px 40px;
+  }
+  .contact-box h2{ color: var(--paper); font-size: 28px; margin-bottom: 8px; }
+  .contact-box p{ color: #D9E6E1; font-size: 16px; }
+  .contact-box .btn-primary{ background: var(--paper); color: var(--teal); }
+  .contact-box .btn-primary:hover{ box-shadow: 0 6px 16px rgba(0,0,0,0.2); }
+
+  footer{
+    text-align:center;
+    padding: 32px 0 40px;
+    font-size: 14px;
+    color: var(--ink-soft);
+  }
+
+  @media (max-width: 720px){
+    .nav-links{ gap: 16px; font-size: 14px; }
+    .stats-row{ flex-wrap: wrap; gap: 28px; }
+    .case-grid{ grid-template-columns: 1fr; gap: 12px; }
+    .skills-grid{ grid-template-columns: 1fr; }
+    .testi-grid{ grid-template-columns: 1fr; }
+    .contact-box{ flex-direction: column; align-items: flex-start; }
+    .hero-blob{ display:none; }
+  }
+</style>
+</head>
+<body>
+
+<!--
+  HOW TO USE THIS FILE
+  - Every bracketed placeholder like [Your Name] or [Client type] is meant to be replaced.
+  - Section comments below mark where each part starts.
+  - Duplicate a .case-card block inside #work to add more case studies.
+  - Duplicate a .tag span to add more skills.
+  - Colors and fonts live in the :root block at the top of <style> if you want to adjust the palette.
+-->
+
+<header>
+  <nav class="wrap">
+    <div class="nav-name">Melanie Miller</div>
+    <ul class="nav-links">
+      <li><a href="#about">About</a></li>
+      <li><a href="#process">Process</a></li>
+      <li><a href="#work">Work</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+</header>
+
+<!-- ================= HERO ================= -->
+<section class="hero wrap" style="border-top:none;">
+  <div class="hero-blob"></div>
+  <p class="role">Implementation Specialist</p>
+  <h1>I turn new software into new habits.</h1>
+  <p class="sub">
+    I help schools and program teams go from "we just bought this tool" to "we actually
+    use this tool" — coordinating launches, preparing instructors, and troubleshooting
+    the messy human part of change that most rollouts forget about.
+  </p>
+  <div class="btn-row">
+    <a href="#work" class="btn btn-primary">See my work</a>
+    <a href="Melanie_Miller_Resume.pdf" class="btn btn-secondary" download>Download résumé</a>
+  </div>
+  <div class="stats-row">
+    <div class="stat-item">
+      <div class="stat-num">46%</div>
+      <div class="stat-label">student re-enrollment, coding pilot</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num">64%</div>
+      <div class="stat-label">return rate, Girls in STEAM</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num">97%</div>
+      <div class="stat-label">would recommend, STEAM partnership</div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= ABOUT ================= -->
+<section id="about">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>About</h2>
+    </div>
+    <div class="about-body">
+      <p>
+        I spend my days getting technology-based STEM programs off the ground in
+        K–8 schools — which means I've learned that the hardest part of any
+        rollout usually isn't the technology, it's the people around it. Right
+        now I lead end-to-end implementation of 12 concurrent STEM programs
+        each season across multiple school campuses, and I onboard and train
+        80+ instructors annually on the platforms, curricula, and site-specific
+        requirements each program needs.
+      </p>
+      <p>
+        Most of my time goes into the parts that don't show up in a project
+        plan — troubleshooting platform issues before they become a bigger
+        problem, adjusting a process after watching where it actually breaks
+        down, and being the person a school can call when something isn't
+        working the way it should. I like the operational side of
+        implementation: building something repeatable out of what starts as
+        a one-off launch.
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= PROCESS ================= -->
+<section id="process">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>How I approach a rollout</h2>
+      <p>The same six-step shape, adapted to whatever tool and team I'm working with.</p>
+    </div>
+    <div class="process-list">
+      <div class="process-step">
+        <div class="step-num">01</div>
+        <div class="step-body">
+          <h3>Scope &amp; logistics</h3>
+          <p>Meet with stakeholders to lock down schedule, format, location, and what success needs to look like — often before any curriculum or platform decisions are made.</p>
+        </div>
+      </div>
+      <div class="process-step">
+        <div class="step-num">02</div>
+        <div class="step-body">
+          <h3>Instructor &amp; materials prep</h3>
+          <p>Train instructors on the platform and curriculum, pack and ship physical materials, and build the registration and communication plan.</p>
+        </div>
+      </div>
+      <div class="process-step">
+        <div class="step-num">03</div>
+        <div class="step-body">
+          <h3>Launch &amp; outreach</h3>
+          <p>Open registration, promote through the right channels, and send participants exactly the prep information relevant to their track.</p>
+        </div>
+      </div>
+      <div class="process-step">
+        <div class="step-num">04</div>
+        <div class="step-body">
+          <h3>Live delivery</h3>
+          <p>Run the program — in person or fully remote — coaching instructors and participants through it in real time.</p>
+        </div>
+      </div>
+      <div class="process-step">
+        <div class="step-num">05</div>
+        <div class="step-body">
+          <h3>Troubleshoot &amp; adapt</h3>
+          <p>Solve the problems that only show up once a program is live — a platform switch, a compressed timeline, participants missing setup steps — without losing momentum.</p>
+        </div>
+      </div>
+      <div class="process-step">
+        <div class="step-num">06</div>
+        <div class="step-body">
+          <h3>Measure &amp; report outcomes</h3>
+          <p>Track the data that matters to stakeholders — re-enrollment, attitude shifts, satisfaction — and turn it into a report that shows the program's impact.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= CASE STUDIES ================= -->
+<section id="work">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>Selected work</h2>
+      <p>A few implementations I've led, start to finish.</p>
+    </div>
+
+    <div class="case-list">
+
+      <!-- Case study 1 — duplicate this whole .case-card block to add more -->
+      <div class="case-card">
+        <span class="case-tag">Remote Coding Program Pilot</span>
+        <h3>Coding pilot for a rural Missouri elementary school</h3>
+        <div class="case-grid">
+          <div>
+            <h4>Situation</h4>
+            <p>A small rural district in Missouri had never run a coding program before. We had a foothold — the grant funding came through someone with ties to the community — but the day-to-day logistics of the program itself had to be built from scratch, and I was coordinating all of it remotely from California.</p>
+          </div>
+          <div>
+            <h4>My role</h4>
+            <p>I owned the launch end to end: met with school staff to lock down schedule and logistics, built the class schedule and registration materials, trained instructors on the platform, and taught myself how to run an engaging class over video before ever teaching one. I also planned and ran the capstone event — venue, food, t-shirts, photo/video coverage, and coaching students to present their own projects to families.</p>
+          </div>
+          <div>
+            <h4>Biggest obstacle</h4>
+            <p>Partway through, we had to abandon Scratch for Tynker. Rather than rebuild the curriculum alone, I worked with an instructor to rewrite it together, then used that rewrite to train every new instructor going forward — turning a mid-program platform switch into a repeatable process.</p>
+          </div>
+        </div>
+        <div class="case-outcome">Outcome: Supervising teachers report the program runs smoothly, and about 46% of students have re-enrolled at least once.</div>
+      </div>
+
+      <!-- Case study 2 -->
+      <div class="case-card">
+        <span class="case-tag">Girls in STEAM Outreach Initiative</span>
+        <h3>Elevating a national Girls in STEAM outreach series</h3>
+        <div class="case-grid">
+          <div>
+            <h4>Situation</h4>
+            <p>I inherited an existing outreach initiative and took it over completely — a fully remote series drawing girls from across the U.S. and Canada into different STEM curriculum tracks.</p>
+          </div>
+          <div>
+            <h4>My role</h4>
+            <p>I ran every piece of it: sourcing guest speakers, setting up and tracking registration through Eventbrite, submitting graphic design requests and scheduling them on the social media calendar, assigning roles to team members, and shipping physical project materials out to participants.</p>
+          </div>
+          <div>
+            <h4>Biggest obstacle</h4>
+            <p>With participants joining remotely from all over, many girls arrived without completing setup — no account made, no laptop on hand, other required prep skipped. I replaced the single general reminder email with targeted reminders built for each curriculum track (web dev, Scratch, engineering, etc.), so participants only saw the prep steps relevant to them.</p>
+          </div>
+        </div>
+        <div class="case-outcome">Outcome: Ran the event 10 times, with 64% of girls returning for at least one additional event.</div>
+      </div>
+
+      <!-- Case study 3 -->
+      <div class="case-card">
+        <span class="case-tag">Web Dev &amp; Arduino Partnership Program</span>
+        <h3>Compressed STEAM program for a poverty-cycle intervention partner</h3>
+        <div class="case-grid">
+          <div>
+            <h4>Situation</h4>
+            <p>A new partnership with an organization working to help 7th and 8th graders break the poverty cycle — teaching web development to 7th graders and Arduino programming to 8th graders. Contract renewal was contingent on measurably improving students' attitudes toward STEAM.</p>
+          </div>
+          <div>
+            <h4>My role</h4>
+            <p>I owned the program end to end: training instructors, packing and prepping class materials, and running curriculum training across both the web dev and Arduino tracks.</p>
+          </div>
+          <div>
+            <h4>Biggest obstacle</h4>
+            <p>Our programs normally run 10 weeks; this partnership only gave us 6. I had to adapt the pacing and delivery to fit a compressed timeline without sacrificing the outcomes the renewal depended on.</p>
+          </div>
+        </div>
+        <div class="case-outcome">Outcome: Student self-efficacy toward STEAM rose 12%, interest rose 5.1%, perseverance ("grit") rose 7.4%, and creative self-concept rose 7.1%. 72% of students said they'd likely pursue a STEAM career, and 97% would recommend the classes to a friend.</div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ================= SKILLS ================= -->
+<section id="skills">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>Tools &amp; skills</h2>
+    </div>
+    <div class="skills-grid">
+      <div class="skills-group">
+        <h3>Curriculum &amp; program platforms</h3>
+        <div class="tag-row">
+          <span class="tag">Scratch</span>
+          <span class="tag">Tynker</span>
+          <span class="tag">Repl.it</span>
+          <span class="tag">App Maker</span>
+          <span class="tag">Arduino</span>
+        </div>
+      </div>
+      <div class="skills-group">
+        <h3>Coordination &amp; communication</h3>
+        <div class="tag-row">
+          <span class="tag">Eventbrite</span>
+          <span class="tag">Mailchimp</span>
+          <span class="tag">Constant Contact</span>
+          <span class="tag">Keela</span>
+          <span class="tag">Asana</span>
+          <span class="tag">ClickUp</span>
+          <span class="tag">Notion</span>
+          <span class="tag">Google Workspace</span>
+          <span class="tag">Microsoft Office</span>
+        </div>
+      </div>
+      <div class="skills-group">
+        <h3>Program operations &amp; people skills</h3>
+        <div class="tag-row">
+          <span class="tag">Program launch coordination</span>
+          <span class="tag">Platform troubleshooting</span>
+          <span class="tag">Instructor onboarding</span>
+          <span class="tag">Process improvement</span>
+          <span class="tag">Stakeholder alignment</span>
+          <span class="tag">Training design</span>
+          <span class="tag">Cross-team communication</span>
+          <span class="tag">Documentation</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= TESTIMONIALS ================= -->
+<section id="testimonials">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>What people say</h2>
+    </div>
+    <!-- TODO: replace this placeholder with real quotes once you have them, formatted as .testi-card blocks like the case studies above -->
+    <div style="border: 1.5px dashed var(--line); border-radius: var(--radius); padding: 36px; text-align:center; color: var(--ink-soft);">
+      Testimonials coming soon.
+    </div>
+  </div>
+</section>
+
+<!-- ================= CONTACT ================= -->
+<section id="contact">
+  <div class="wrap">
+    <div class="contact-box">
+      <div>
+        <h2>Let's talk.</h2>
+        <p>melaniesmiller144@gmail.com · <a href="https://linkedin.com/in/miller-melanie" style="color:inherit;">linkedin.com/in/miller-melanie</a></p>
+      </div>
+      <a href="mailto:melaniesmiller144@gmail.com" class="btn btn-primary">Get in touch</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  © 2026 Melanie Miller
+</footer>
+
+</body>
+</html>
